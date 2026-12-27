@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/hardware/schematic/chamber_heater.png
+/hardware/schematic/usb_power_path.png
+/build/
+**/build/
+.pio/

@@ -1,0 +1,100 @@
+#pragma once
+
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+// Length-delimited USB provisioning is bounded and expires if abandoned. Clear
+// the payload buffer after completion or failure because it can contain a Wi-Fi
+// password that must not remain available to later serial commands.
+class ProvisionFrame {
+public:
+  static constexpr size_t kCapacity = 4096;
+  static constexpr uint32_t kTimeoutMs = 30000;
+  enum class Kind : uint8_t { SSID, PASSWORD };
+  enum class Result : uint8_t { MORE, COMPLETE, INVALID, TIMED_OUT };
+
+  bool begin(Kind kind, size_t length, uint32_t now) {
+    clear();
+    if (kind > Kind::PASSWORD) {
+      return false;
+    }
+    const size_t limit = kind == Kind::SSID ? 32 : 63;
+    const size_t minimum = kind == Kind::PASSWORD ? 8 : 1;
+    if (length < minimum || length > limit) {
+      return false;
+    }
+    kind_ = kind;
+    expected_ = length;
+    started_ = now;
+    active_ = true;
+    return true;
+  }
+
+  Result append(uint8_t byte, uint32_t now) {
+    if (!active_) {
+      return Result::INVALID;
+    }
+    if (now - started_ >= kTimeoutMs) {
+      clear();
+      return Result::TIMED_OUT;
+    }
+    if (byte == 0 || (kind_ == Kind::PASSWORD && (byte < 32 || byte > 126))) {
+      clear();
+      return Result::INVALID;
+    }
+    bytes_[used_++] = byte;
+    if (used_ != expected_) {
+      return Result::MORE;
+    }
+    active_ = false;
+    complete_ = true;
+    return Result::COMPLETE;
+  }
+
+  bool expire(uint32_t now) {
+    if (!active_ || now - started_ < kTimeoutMs) {
+      return false;
+    }
+    clear();
+    return true;
+  }
+
+  bool active() const {
+    return active_;
+  }
+
+  bool complete() const {
+    return complete_;
+  }
+
+  Kind kind() const {
+    return kind_;
+  }
+
+  const uint8_t* data() const {
+    return bytes_;
+  }
+
+  size_t size() const {
+    return used_;
+  }
+
+  void clear() {
+    volatile uint8_t* p = bytes_;
+    for (size_t i = 0; i < sizeof(bytes_); ++i) {
+      p[i] = 0;
+    }
+    used_ = expected_ = 0;
+    active_ = complete_ = false;
+  }
+
+private:
+  uint8_t bytes_[kCapacity] = {};
+  size_t used_ = 0;
+  size_t expected_ = 0;
+  uint32_t started_ = 0;
+  Kind kind_ = Kind::SSID;
+  bool active_ = false;
+  bool complete_ = false;
+};

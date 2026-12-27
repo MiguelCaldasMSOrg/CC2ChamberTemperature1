@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc">
+  <title id="title">Wi-Fi and HTTPS credentials touchscreen preview</title>
+  <desc id="desc">Local information panel for Wi-Fi setup credentials or HTTPS token and public-key pin with a close button.</desc>
+  <rect width="480" height="320" fill="#101820"/>
+  <rect width="480" height="44" fill="#202c38"/>
+  <text x="12" y="28" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="15" font-weight="bold">CHAMBER HEATER</text>
+  <text x="190" y="27" fill="#aab7c4" font-family="Arial,sans-serif" font-size="11">SD READY</text>
+  <rect x="300" y="6" width="76" height="32" rx="8" fill="#20b7a4"/>
+  <text x="338" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="13">Wi-Fi</text>
+  <rect x="384" y="6" width="84" height="32" rx="8" fill="#354656"/>
+  <text x="426" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="13">PAIR</text>
+  <text x="12" y="73" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="15" font-weight="bold">WI-FI SETUP / HTTPS CREDENTIALS</text>
+  <text x="12" y="109" fill="#20b7a4" font-family="Arial,sans-serif" font-size="13">Setup network</text>
+  <text x="12" y="132" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="15">[setup SSID shown on device]</text>
+  <text x="12" y="158" fill="#20b7a4" font-family="Arial,sans-serif" font-size="13">Password (shown only on this screen)</text>
+  <text x="12" y="182" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="15">[setup password shown on device]</text>
+  <text x="12" y="210" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">Bearer token and TLS pin appear here after provisioning.</text>
+  <text x="12" y="231" fill="#aab7c4" font-family="Arial,sans-serif" font-size="12">Connect to setup Wi-Fi, then open http://192.168.4.1</text>
+  <rect x="360" y="264" width="108" height="36" rx="8" fill="#354656"/>
+  <text x="414" y="287" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="13">CLOSE</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc">
+  <title id="title">Recent controller history screen</title>
+  <desc id="desc">History panel with up to eight recent temperature, setpoint, output and uptime samples.</desc>
+  <rect width="480" height="320" fill="#101820"/>
+  <rect width="480" height="44" fill="#202c38"/>
+  <text x="8" y="29" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="14" font-weight="bold">CHAMBER</text>
+  <rect x="98" y="6" width="54" height="32" rx="8" fill="#354656"/><text x="125" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">HOME</text>
+  <rect x="156" y="6" width="58" height="32" rx="8" fill="#20b7a4"/><text x="185" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">HIST</text>
+  <rect x="218" y="6" width="52" height="32" rx="8" fill="#354656"/><text x="244" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">SET</text>
+  <rect x="274" y="6" width="68" height="32" rx="8" fill="#354656"/><text x="308" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">Wi-Fi</text>
+  <rect x="346" y="6" width="74" height="32" rx="8" fill="#354656"/><text x="383" y="27" text-anchor="middle" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="12">PAIR</text>
+  <text x="12" y="73" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="16" font-weight="bold">RECENT HISTORY</text>
+  <text x="12" y="96" fill="#aab7c4" font-family="Arial,sans-serif" font-size="13">5 samples; oldest to newest (10s sampling)</text>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#f1f5f9">
+    <text x="12" y="125">U+10s   69.8 / 75.0 C   12%</text>
+    <text x="12" y="150">U+20s   70.1 / 75.0 C   18%</text>
+    <text x="12" y="175">U+30s   70.4 / 75.0 C   24%</text>
+    <text x="12" y="200">U+40s   70.8 / 75.0 C   31%</text>
+    <text x="12" y="225">U+50s   71.0 / 75.0 C   36%</text>
+  </g>
+  <text x="12" y="287" fill="#aab7c4" font-family="Arial,sans-serif" font-size="12">RAM only · resets at power-up · not the SD log</text>
+</svg>

@@ -1,7 +1,7 @@
 # Chamber Heater Controller
 
-Temperature controller design for the Elegoo Centauri Carbon 2 chamber, using a
-Waveshare ESP32-S3-Touch-LCD-3.5 display.
+Temperature controller design for the Elegoo Centauri Carbon 2 chamber
+(3.5" screen), using the Waveshare ESP32-S3-Touch-LCD-3.5 display.
 
 **Status:** The firmware compiles but has not been bench-tested. This
 mains-voltage design needs qualified review and remediation before energising.
